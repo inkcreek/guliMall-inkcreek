@@ -12,7 +12,7 @@ import lombok.Data;
  * 
  * @author wmin
  * @email sunlightcs@gmail.com
- * @date 2026-12-21 20:04:47
+ * @date 2026-12-23 15:49:00
  */
 @Data
 @TableName("ums_growth_change_history")

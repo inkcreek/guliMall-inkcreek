@@ -12,7 +12,7 @@ import lombok.Data;
  * 
  * @author wmin
  * @email sunlightcs@gmail.com
- * @date 2026-12-21 20:00:41
+ * @date 2026-12-23 15:30:36
  */
 @Data
 @TableName("undo_log")
@@ -39,7 +39,7 @@ public class UndoLogEntity implements Serializable {
 	/**
 	 * 
 	 */
-	private Longblob rollbackInfo;
+	private byte[] rollbackInfo;
 	/**
 	 * 
 	 */

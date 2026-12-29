@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:mysql://192.168.31.63:3306/gulimall_wms?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: admin
+    password: admin
+  application:
+    name: gulimall-ware
+  cloud:
+    nacos:
+      config:
+        server-addr: 192.168.31.63:8848
+      discovery:
+        server-addr: 192.168.31.63:8848
+  config:
+    import: optional:nacos:gulimall-ware.properties
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  global-config:
+    db-config:
+      id-type: auto
+server:
+  port: 11000

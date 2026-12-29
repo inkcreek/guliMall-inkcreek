@@ -13,7 +13,7 @@ import lombok.Data;
  * 
  * @author wmin
  * @email sunlightcs@gmail.com
- * @date 2026-12-21 20:07:44
+ * @date 2026-12-21 22:27:59
  */
 @Data
 @TableName("wms_purchase")

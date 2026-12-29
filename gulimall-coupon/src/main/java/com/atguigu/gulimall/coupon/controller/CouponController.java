@@ -3,8 +3,11 @@ package com.atguigu.gulimall.coupon.controller;
 import java.util.Arrays;
 import java.util.Map;
 
-import org.apache.shiro.authz.annotation.RequiresPermissions;
+import org.springframework.core.env.ConfigurableEnvironment;
+//import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.PropertySource;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -23,7 +26,7 @@ import com.atguigu.common.utils.R;
  *
  * @author wmin
  * @email sunlightcs@gmail.com
- * @date 2026-12-21 20:00:41
+ * @date 2026-12-23 15:30:36
  */
 @RestController
 @RequestMapping("coupon/coupon")
@@ -31,11 +34,44 @@ public class CouponController {
     @Autowired
     private CouponService couponService;
 
+    @Value("${coupon.user.name}")
+    private String name;
+    @Value("${coupon.user.age}")
+    private Integer age;
+    @Autowired
+    private ConfigurableEnvironment environment;
+    @RequestMapping("/test")
+    public R test() {
+        for (PropertySource<?> source : environment.getPropertySources()) {
+            Object name = source.getProperty("coupon.user.name");
+            Object age = source.getProperty("coupon.user.age");
+
+            if (name != null || age != null) {
+                System.out.println("配置来源：" + source.getName());
+                System.out.println("name：" + name);
+                System.out.println("age：" + age);
+            }
+        }
+
+        return R.ok()
+                .put("name", environment.getProperty("coupon.user.name"))
+                .put("age", environment.getProperty("coupon.user.age"));
+    }
+/*
+ * 查会员的所有优惠劵
+ *
+ */
+    @RequestMapping("/member/list")
+    public R memberCoupons(){
+        CouponEntity coupon = new CouponEntity();
+        coupon.setCouponName("满100减10");
+        return R.ok().put("coupons", Arrays.asList(coupon));
+    }
     /**
      * 列表
      */
     @RequestMapping("/list")
-    @RequiresPermissions("coupon:coupon:list")
+//    @RequiresPermissions("coupon:coupon:list")
     public R list(@RequestParam Map<String, Object> params){
         PageUtils page = couponService.queryPage(params);
 
@@ -47,7 +83,7 @@ public class CouponController {
      * 信息
      */
     @RequestMapping("/info/{id}")
-    @RequiresPermissions("coupon:coupon:info")
+//    @RequiresPermissions("coupon:coupon:info")
     public R info(@PathVariable("id") Long id){
 		CouponEntity coupon = couponService.getById(id);
 
@@ -58,7 +94,7 @@ public class CouponController {
      * 保存
      */
     @RequestMapping("/save")
-    @RequiresPermissions("coupon:coupon:save")
+//    @RequiresPermissions("coupon:coupon:save")
     public R save(@RequestBody CouponEntity coupon){
 		couponService.save(coupon);
 
@@ -69,7 +105,7 @@ public class CouponController {
      * 修改
      */
     @RequestMapping("/update")
-    @RequiresPermissions("coupon:coupon:update")
+//    @RequiresPermissions("coupon:coupon:update")
     public R update(@RequestBody CouponEntity coupon){
 		couponService.updateById(coupon);
 
@@ -80,7 +116,7 @@ public class CouponController {
      * 删除
      */
     @RequestMapping("/delete")
-    @RequiresPermissions("coupon:coupon:delete")
+//    @RequiresPermissions("coupon:coupon:delete")
     public R delete(@RequestBody Long[] ids){
 		couponService.removeByIds(Arrays.asList(ids));
 

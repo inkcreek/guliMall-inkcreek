@@ -1,7 +1,7 @@
 package com.atguigu.gulimall.product.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import io.renren.common.utils.PageUtils;
+import com.atguigu.common.utils.PageUtils;
 import com.atguigu.gulimall.product.entity.AttrAttrgroupRelationEntity;
 
 import java.util.Map;
@@ -11,7 +11,7 @@ import java.util.Map;
  *
  * @author wmin
  * @email sunlightcs@gmail.com
- * @date 2026-12-09 18:49:46
+ * @date 2026-12-21 22:45:14
  */
 public interface AttrAttrgroupRelationService extends IService<AttrAttrgroupRelationEntity> {
 

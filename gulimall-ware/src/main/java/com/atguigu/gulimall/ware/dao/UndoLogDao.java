@@ -9,7 +9,7 @@ import org.apache.ibatis.annotations.Mapper;
  * 
  * @author wmin
  * @email sunlightcs@gmail.com
- * @date 2026-12-21 20:07:44
+ * @date 2026-12-21 22:27:59
  */
 @Mapper
 public interface UndoLogDao extends BaseMapper<UndoLogEntity> {

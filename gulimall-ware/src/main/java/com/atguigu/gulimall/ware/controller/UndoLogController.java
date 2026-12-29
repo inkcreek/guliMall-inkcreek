@@ -3,7 +3,6 @@ package com.atguigu.gulimall.ware.controller;
 import java.util.Arrays;
 import java.util.Map;
 
-import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -23,7 +22,7 @@ import com.atguigu.common.utils.R;
  *
  * @author wmin
  * @email sunlightcs@gmail.com
- * @date 2026-12-21 20:07:44
+ * @date 2026-12-21 22:27:59
  */
 @RestController
 @RequestMapping("ware/undolog")
@@ -35,7 +34,6 @@ public class UndoLogController {
      * 列表
      */
     @RequestMapping("/list")
-    @RequiresPermissions("ware:undolog:list")
     public R list(@RequestParam Map<String, Object> params){
         PageUtils page = undoLogService.queryPage(params);
 
@@ -47,7 +45,6 @@ public class UndoLogController {
      * 信息
      */
     @RequestMapping("/info/{id}")
-    @RequiresPermissions("ware:undolog:info")
     public R info(@PathVariable("id") Long id){
 		UndoLogEntity undoLog = undoLogService.getById(id);
 
@@ -58,7 +55,6 @@ public class UndoLogController {
      * 保存
      */
     @RequestMapping("/save")
-    @RequiresPermissions("ware:undolog:save")
     public R save(@RequestBody UndoLogEntity undoLog){
 		undoLogService.save(undoLog);
 
@@ -69,7 +65,6 @@ public class UndoLogController {
      * 修改
      */
     @RequestMapping("/update")
-    @RequiresPermissions("ware:undolog:update")
     public R update(@RequestBody UndoLogEntity undoLog){
 		undoLogService.updateById(undoLog);
 
@@ -80,7 +75,6 @@ public class UndoLogController {
      * 删除
      */
     @RequestMapping("/delete")
-    @RequiresPermissions("ware:undolog:delete")
     public R delete(@RequestBody Long[] ids){
 		undoLogService.removeByIds(Arrays.asList(ids));
 

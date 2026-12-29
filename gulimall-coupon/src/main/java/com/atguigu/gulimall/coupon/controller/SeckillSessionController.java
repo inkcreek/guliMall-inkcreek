@@ -3,7 +3,7 @@ package com.atguigu.gulimall.coupon.controller;
 import java.util.Arrays;
 import java.util.Map;
 
-import org.apache.shiro.authz.annotation.RequiresPermissions;
+//import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -23,7 +23,7 @@ import com.atguigu.common.utils.R;
  *
  * @author wmin
  * @email sunlightcs@gmail.com
- * @date 2026-12-21 20:00:41
+ * @date 2026-12-23 15:30:36
  */
 @RestController
 @RequestMapping("coupon/seckillsession")
@@ -35,7 +35,7 @@ public class SeckillSessionController {
      * 列表
      */
     @RequestMapping("/list")
-    @RequiresPermissions("coupon:seckillsession:list")
+//    @RequiresPermissions("coupon:seckillsession:list")
     public R list(@RequestParam Map<String, Object> params){
         PageUtils page = seckillSessionService.queryPage(params);
 
@@ -47,7 +47,7 @@ public class SeckillSessionController {
      * 信息
      */
     @RequestMapping("/info/{id}")
-    @RequiresPermissions("coupon:seckillsession:info")
+//    @RequiresPermissions("coupon:seckillsession:info")
     public R info(@PathVariable("id") Long id){
 		SeckillSessionEntity seckillSession = seckillSessionService.getById(id);
 
@@ -58,7 +58,7 @@ public class SeckillSessionController {
      * 保存
      */
     @RequestMapping("/save")
-    @RequiresPermissions("coupon:seckillsession:save")
+//    @RequiresPermissions("coupon:seckillsession:save")
     public R save(@RequestBody SeckillSessionEntity seckillSession){
 		seckillSessionService.save(seckillSession);
 
@@ -69,7 +69,7 @@ public class SeckillSessionController {
      * 修改
      */
     @RequestMapping("/update")
-    @RequiresPermissions("coupon:seckillsession:update")
+//    @RequiresPermissions("coupon:seckillsession:update")
     public R update(@RequestBody SeckillSessionEntity seckillSession){
 		seckillSessionService.updateById(seckillSession);
 
@@ -80,7 +80,7 @@ public class SeckillSessionController {
      * 删除
      */
     @RequestMapping("/delete")
-    @RequiresPermissions("coupon:seckillsession:delete")
+//    @RequiresPermissions("coupon:seckillsession:delete")
     public R delete(@RequestBody Long[] ids){
 		seckillSessionService.removeByIds(Arrays.asList(ids));
 

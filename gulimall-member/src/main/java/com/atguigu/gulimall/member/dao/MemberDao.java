@@ -9,7 +9,7 @@ import org.apache.ibatis.annotations.Mapper;
  * 
  * @author wmin
  * @email sunlightcs@gmail.com
- * @date 2026-12-21 20:04:47
+ * @date 2026-12-23 15:49:00
  */
 @Mapper
 public interface MemberDao extends BaseMapper<MemberEntity> {
