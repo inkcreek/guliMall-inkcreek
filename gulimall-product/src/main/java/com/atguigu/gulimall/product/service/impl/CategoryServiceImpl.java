@@ -1,5 +1,6 @@
 package com.atguigu.gulimall.product.service.impl;
 
+import com.sun.xml.internal.bind.v2.TODO;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
@@ -43,6 +44,14 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryDao, CategoryEntity
                 }
                 ).collect(Collectors.toList());
     }
+
+    @Override
+    public void removeMenuByIds(List<Long> list) {
+        //todo :   检查当前删除的菜单,是否被别的地方引用
+        //不能真的删除,做逻辑删除
+        baseMapper.deleteBatchIds(list);
+    }
+
     private List<CategoryEntity> getChildrens(CategoryEntity root, List<CategoryEntity> all) {
         return all.stream().filter(category -> category.getParentCid() == root.getCatId())
                 .map(category -> {
